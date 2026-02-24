@@ -3,6 +3,8 @@ package com.wintux._j.Models;
 import java.time.LocalDate;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -27,7 +29,8 @@ public class Estudiante {
 	@ManyToOne(fetch=FetchType.LAZY)
 	@JoinColumn(name="CarreraID")
 	private Carrera carr;
-	@OneToMany(fetch=FetchType.LAZY, mappedBy="est", targetEntity=Inscripcion.class)
+	@JsonIgnore
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "est")
 	private Set<Inscripcion> inscripciones;
 	public Set<Inscripcion> getInscripciones() {
 		return inscripciones;

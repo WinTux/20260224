@@ -2,6 +2,8 @@ package com.wintux._j.Models;
 
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -32,6 +34,7 @@ public class Asignatura {
     @JoinColumn(name = "CarreraID")
     private Carrera carrerita;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "asig", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Inscripcion> inscripciones;
 

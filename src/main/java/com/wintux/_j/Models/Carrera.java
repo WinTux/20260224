@@ -3,6 +3,8 @@ package com.wintux._j.Models;
 import java.io.Serializable;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -21,12 +23,16 @@ public class Carrera implements Serializable{
 	@Column(name="Nombre", nullable= false)
 	private String Nombre;
 	private String Edificio;
-	@OneToMany(fetch=FetchType.LAZY, mappedBy="carr", targetEntity=Estudiante.class)
-	private Set estudiantes;
-	@OneToMany(fetch=FetchType.LAZY, mappedBy="carr", targetEntity=Docente.class)
-	private Set docentes;
-	@OneToMany(fetch=FetchType.LAZY, mappedBy="carrerita", targetEntity=Asignatura.class)
-	private Set asignaturas;
+	@JsonIgnore
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "carr")
+	private Set<Estudiante> estudiantes;
+	@JsonIgnore
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "carr")
+	private Set<Docente> docentes;
+
+	@JsonIgnore
+	@OneToMany(fetch = FetchType.LAZY, mappedBy = "carrerita")
+	private Set<Asignatura> asignaturas;
 	public Set getAsignaturas() {
 		return asignaturas;
 	}
