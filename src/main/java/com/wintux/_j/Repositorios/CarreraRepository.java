@@ -7,5 +7,6 @@ import java.util.List;
 public interface CarreraRepository extends JpaRepository<Carrera, Integer> {
 
     List<Carrera> findByNombreContaining(String nombre);
+    List<Carrera> findByEdificioOrderByEdificio(String edi);
 
 }
